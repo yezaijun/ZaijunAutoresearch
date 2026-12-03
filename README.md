@@ -16,7 +16,7 @@
 ## 快速开始
 
 ```bash
-git clone --branch v0.1.0 https://github.com/yezaijun/ZaijunAutoresearch.git
+git clone --branch v0.1.1 https://github.com/yezaijun/ZaijunAutoresearch.git
 ```
 
 将完整的 `skills/zaijun-autoresearch/` 目录放入宿主支持的技能目录，或在研究项目的对话中直接指定入口。 [SKILL.md](skills/zaijun-autoresearch/SKILL.md)

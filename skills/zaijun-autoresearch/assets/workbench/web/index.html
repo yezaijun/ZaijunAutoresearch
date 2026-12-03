@@ -1,0 +1,91 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light">
+  <title>研究工作台 · Zaijun Autoresearch</title>
+  <link rel="stylesheet" href="/styles.css">
+  <script src="/app.js" defer></script>
+</head>
+<body>
+  <aside class="sidebar">
+    <a href="#overview" class="brand"><span class="brand-mark" aria-hidden="true"><i></i><i></i><i></i></span><span>Zaijun<span class="brand-secondary">AUTORESEARCH</span></span></a>
+    <nav aria-label="工作台导航">
+      <a class="active" href="#overview"><span aria-hidden="true">▦</span>研究概览</a>
+      <a href="#workflow"><span aria-hidden="true">◇</span>探索树</a>
+      <a href="#experiments"><span aria-hidden="true">≡</span>实验记录</a>
+      <a href="#literature"><span aria-hidden="true">▧</span>文献检索</a>
+      <a href="#resources"><span aria-hidden="true">▤</span>作业资源</a>
+    </nav>
+    <div class="sidebar-footer"><span class="rail-dot"></span><span>项目记录<br><code>.autoresearch/</code></span></div>
+  </aside>
+  <main>
+    <header class="toolbar">
+      <div class="breadcrumb">工作台 <span>/</span> <span id="project-name">项目概览</span>
+        <select id="project-picker" aria-label="切换项目" hidden></select>
+      </div>
+      <div class="toolbar-actions"><span id="updated" aria-live="polite"></span><button id="refresh" class="button" type="button">刷新</button></div>
+    </header>
+    <div class="content">
+      <div id="error" class="error" role="alert" hidden></div>
+      <section class="intro" id="overview" aria-labelledby="heading">
+        <p class="section-kicker"><span></span>项目概览</p>
+        <div class="title-row"><h1 id="heading">研究工作台</h1><label class="scope">查看方案 <select id="scope"><option value="">全部方案</option></select></label></div>
+        <p id="question" class="question">正在读取项目记录…</p>
+        <div class="task-details" id="task-details"></div>
+      </section>
+      <div class="metric-grid" id="metrics" aria-label="研究统计"></div>
+      <section class="panel usage-panel" aria-labelledby="agent-usage-heading">
+        <header class="panel-header"><div><h2 id="agent-usage-heading">Agent 使用情况</h2><p id="agent-usage-range"></p></div></header>
+        <div id="agent-usage-metrics" class="metric-grid"></div>
+      </section>
+      <div class="analytics">
+        <section class="panel" aria-labelledby="distribution-heading"><header class="panel-header"><div><h2 id="distribution-heading">实验状态</h2><p id="experiment-total"></p></div><a class="text-link" href="#experiments">查看实验</a></header><div id="distribution" class="distribution"></div></section>
+        <section class="panel chart-panel" aria-labelledby="trend-heading"><header class="panel-header"><div><h2 id="trend-heading">资源分配趋势</h2><p id="trend-description"></p></div><label class="sr-only" for="unit">资源类型</label><select id="unit"><option value="gpu">GPU</option><option value="cpu">CPU</option></select></header><div id="chart-container" class="chart-container"><canvas id="trend" role="img" aria-label="每日资源分配时长"></canvas><p class="empty" id="chart-empty" hidden>暂无可绘制的调度记账数据</p></div></section>
+      </div>
+      <section class="panel full-panel" id="workflow" aria-labelledby="workflow-heading">
+        <header class="panel-header">
+          <div><h2 id="workflow-heading">研究探索树</h2><p id="tree-agent-status" role="status"></p></div>
+          <div class="table-tools"><button class="button" id="tree-agent" type="button">请 Agent 整理</button><button class="button" id="tree-file" type="button" hidden>树原文</button></div>
+        </header>
+        <div id="exploration-metrics" class="metric-grid" aria-label="探索广度与深度"></div>
+        <section aria-labelledby="exploration-heading">
+          <div class="workflow-toolbar"><div><h3 id="exploration-heading">探索方向</h3><p id="tree-legend"></p></div><div class="tree-view-controls"><label class="workflow-select" id="tree-view-label" hidden>视图 <select id="tree-view"><option value="curated">整理树</option><option value="auto">全部方案</option></select></label><label class="workflow-select" id="curated-direction-label" hidden>聚焦方向 <select id="curated-direction"></select></label><label class="workflow-select" id="route-protocol-label">聚焦方案 <select id="route-protocol"></select></label></div></div>
+          <div id="curated-tree" hidden></div>
+          <div id="auto-exploration"><div id="exploration-root" class="exploration-root"></div><ul id="exploration-branches" class="exploration-branches" aria-label="方案入口"></ul><div id="exploration-focus" class="exploration-focus"></div></div>
+        </section>
+        <section class="subsection" id="decision-timeline" aria-labelledby="decision-heading">
+          <div class="workflow-toolbar"><div><h3 id="decision-heading">决策时间线</h3><p id="decision-count"></p></div><label class="workflow-select">决策范围 <select id="decision-scope"><option value="all">全部决策</option><option value="route">所选方案</option></select></label></div>
+          <div id="decision-list"></div>
+          <button class="button" id="decisions-more" type="button" hidden>显示更早的决定</button>
+        </section>
+      </section>
+      <section class="panel full-panel" id="experiments" aria-labelledby="experiments-heading">
+        <header class="panel-header"><div><h2 id="experiments-heading">实验记录</h2><p id="filter-count"></p></div><div class="table-tools"><label class="sr-only" for="filter">筛选状态</label><select id="filter"><option value="">全部状态</option></select><label class="sr-only" for="search">搜索实验</label><input type="search" id="search" placeholder="搜索实验"><button class="button" type="button" data-table-toggle aria-expanded="true" aria-controls="experiment-table-rows experiment-pages">收起表格</button></div></header>
+        <div class="scroll-table" id="experiment-table"></div><div class="pagination" id="experiment-pages"></div>
+      </section>
+      <section class="panel full-panel" id="literature" aria-labelledby="literature-heading">
+        <header class="panel-header"><div><h2 id="literature-heading">文献检索</h2><p id="literature-count"></p></div><div class="table-tools"><label class="sr-only" for="literature-search">搜索文献</label><input type="search" id="literature-search" placeholder="搜索文献、DOI 或检索主题"><button class="button" type="button" data-table-toggle aria-expanded="true" aria-controls="literature-references-rows literature-pages">收起表格</button></div></header>
+        <div id="literature-references" class="scroll-table"></div>
+        <div id="literature-pages" class="pagination"></div>
+        <details id="literature-document-group" class="literature-documents" hidden>
+          <summary id="literature-document-label">本地文献索引与笔记</summary>
+          <ul id="literature-documents"></ul>
+        </details>
+        <details id="literature-other-group" class="literature-documents" hidden>
+          <summary id="literature-other-label">其他检索来源</summary>
+          <ul id="literature-other"></ul>
+        </details>
+      </section>
+      <section class="panel full-panel" id="resources" aria-labelledby="resources-heading">
+        <header class="panel-header"><div><h2 id="resources-heading">作业资源</h2><p id="scheduler-status"></p></div><button class="button" type="button" data-table-toggle aria-expanded="true" aria-controls="job-table-rows job-pages">收起表格</button></header>
+        <div class="resource-summary" id="resource-summary"></div><div class="scroll-table" id="job-table"></div><div class="pagination" id="job-pages"></div>
+      </section>
+      <footer id="record-links" class="record-links" aria-label="项目资料"></footer>
+    </div>
+  </main>
+  <dialog id="detail" aria-labelledby="detail-title"><div class="dialog-head"><div><h2 id="detail-title"></h2><p id="detail-path"></p></div><form method="dialog"><button class="close" aria-label="关闭详情">×</button></form></div><div id="detail-content" class="detail-content"></div></dialog>
+  <dialog id="tree-agent-handoff" aria-labelledby="tree-agent-heading"><div class="dialog-head"><h2 id="tree-agent-heading">交给 Agent 整理探索树</h2><form method="dialog"><button class="close" aria-label="关闭整理指令">×</button></form></div><div class="detail-content"><p>请在当前研究项目的 Agent 对话中使用下面的整理指令。</p><textarea id="tree-agent-instructions" aria-label="Agent 整理指令" rows="12" readonly></textarea><button class="button" type="button" id="copy-tree-instructions">复制指令</button></div></dialog>
+</body>
+</html>

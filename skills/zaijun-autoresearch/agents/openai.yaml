@@ -1,4 +1,4 @@
 interface:
   display_name: "Zaijun-autoresearch"
-  short_description: "明确科研问题，推进方法与实验循环，分析失败并积累可修正的研究经验"
+  short_description: "明确科研问题，推进方法与实验循环，分析结果、撰写报告并积累研究经验"
   default_prompt: "使用 $zaijun-autoresearch，从我的想法或已有项目出发，在明确的研究范围和预算内推进研究，并保存证据与经验。"
